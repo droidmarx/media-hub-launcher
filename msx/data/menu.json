@@ -11,6 +11,7 @@
           "type": "separate",
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
+          "image": "http://tv.funpro.live/favicon.ico",
           "color": "msx-glass",
           "action": "link:http://tv.funpro.live/msx/"
         },
@@ -32,6 +33,7 @@
           "type": "separate",
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
+          "image": "https://ddts.tech/favicon.ico",
           "color": "msx-glass",
           "action": "link:https://ddts.tech/player/?msx=2"
         },
@@ -53,12 +55,57 @@
           "type": "separate",
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
+          "image": "http://tv.focopro.me/favicon.ico",
           "color": "msx-glass",
           "action": "link:http://tv.focopro.me/nuv/msx"
         },
         "items": [
           {
             "title": "Abrir FocoPro Player",
+            "titleFooter": "Carrega no MSX sem alterar o Hub"
+          }
+        ]
+      }
+    },
+    {
+      "icon": "msx-white-soft:play-circle",
+      "label": "LordPlay",
+      "data": {
+        "type": "pages",
+        "headline": "LordPlay",
+        "template": {
+          "type": "separate",
+          "layout": "0,0,6,3",
+          "icon": "msx-white-soft:play-circle",
+          "image": "http://tv.lordplay.net/favicon.ico",
+          "color": "msx-glass",
+          "action": "link:http://tv.lordplay.net/"
+        },
+        "items": [
+          {
+            "title": "Abrir LordPlay",
+            "titleFooter": "Carrega no MSX sem alterar o Hub"
+          }
+        ]
+      }
+    },
+    {
+      "icon": "msx-white-soft:play-circle",
+      "label": "Ibos TV",
+      "data": {
+        "type": "pages",
+        "headline": "Ibos TV",
+        "template": {
+          "type": "separate",
+          "layout": "0,0,6,3",
+          "icon": "msx-white-soft:play-circle",
+          "image": "https://ibos.tv/favicon.ico",
+          "color": "msx-glass",
+          "action": "link:https://ibos.tv/"
+        },
+        "items": [
+          {
+            "title": "Abrir Ibos TV",
             "titleFooter": "Carrega no MSX sem alterar o Hub"
           }
         ]
@@ -82,7 +129,7 @@
           {
             "title": "Media Hub — Launcher Nativo",
             "titleFooter": "Versão para Media Station X",
-            "description": "Abre o player escolhido mantendo o Media Hub como tela inicial do MSX.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech\n• FocoPro → focopro.my"
+            "description": "Abre o player escolhido mantendo o Media Hub como tela inicial do MSX.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech\n• FocoPro → focopro.my\n• LordPlay → tv.lordplay.net\n• Ibos TV → ibos.tv"
           }
         ]
       }
