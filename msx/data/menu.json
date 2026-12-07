@@ -54,36 +54,12 @@
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
           "color": "msx-glass",
-          "action": "http://tv.focopro.live/msx/"
+          "action": "content:http://focopro.my/msx/abrir.json"
         },
         "items": [
           {
             "title": "Abrir FocoPro Player",
             "titleFooter": "Carrega no MSX sem alterar o Hub"
-          }
-        ]
-      }
-    },
-    {
-      "type": "separator"
-    },
-    {
-      "icon": "msx-white-soft:add-circle",
-      "label": "Abrir Outro Player",
-      "data": {
-        "type": "pages",
-        "headline": "Abrir URL Personalizada",
-        "template": {
-          "type": "separate",
-          "layout": "0,0,6,3",
-          "icon": "msx-white-soft:keyboard",
-          "color": "msx-glass",
-          "action": "link:{INPUT:Digite a URL completa (ex: http://site.com/msx/)|http://}"
-        },
-        "items": [
-          {
-            "title": "Digitar endereço do Player",
-            "titleFooter": "Abre via link sem alterar o Start Parameter"
           }
         ]
       }
