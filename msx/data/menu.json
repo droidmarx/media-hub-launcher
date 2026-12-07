@@ -1,0 +1,35 @@
+{
+  "headline": "Media Hub",
+  "menu": [
+    {
+      "icon": "apps",
+      "label": "Abrir Media Hub",
+      "focus": true,
+      "action": "link:https://tvbox-neon.vercel.app/"
+    },
+    {
+      "type": "separator"
+    },
+    {
+      "icon": "info-outline",
+      "label": "Sobre",
+      "data": {
+        "type": "pages",
+        "headline": "Sobre o Media Hub",
+        "template": {
+          "type": "separate",
+          "layout": "0,0,12,6",
+          "color": "msx-glass"
+        },
+        "items": [
+          {
+            "title": "Media Hub — Launcher",
+            "titleFooter": "Sua central de players",
+            "description": "Launcher pessoal para organizar todos os seus portais favoritos em um só lugar.\n\nDesenvolvido para uso no Media Station X.",
+            "action": "link:https://tvbox-neon.vercel.app/"
+          }
+        ]
+      }
+    }
+  ]
+}

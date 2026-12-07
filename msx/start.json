@@ -1,0 +1,10 @@
+{
+  "name": "Media Hub — Launcher",
+  "version": "1.0.0",
+  "parameter": "menu:https://droidmarx.github.io/media-hub-launcher/msx/data/menu.json",
+  "welcome": "none",
+  "launcher": {
+    "icon": "apps",
+    "color": "msx-black-soft"
+  }
+}
