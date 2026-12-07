@@ -10,63 +10,28 @@
         "headline": "Escolha seu Player",
         "template": {
           "type": "default",
-          "layout": "0,0,2,3",
+          "layout": "0,0,4,4",
           "color": "msx-glass",
           "imageFiller": "contain"
         },
         "items": [
           {
-            "title": "FunPro Player",
-            "titleFooter": "Abrir FunPro",
+            "layout": "0,0,4,4",
+            "title": "FunPro",
             "image": "https://funpro.my/assets/logo-funplaypro.png",
             "action": "link:http://tv.funpro.live/msx/"
           },
           {
-            "title": "DDTS Player",
-            "titleFooter": "Abrir DDTS",
+            "layout": "4,0,4,4",
+            "title": "DDTS",
             "image": "https://ddts.tech/logo.png",
             "action": "link:https://ddts.tech/player/?msx=2"
           },
           {
-            "title": "FocoPro Player",
-            "titleFooter": "Abrir FocoPro",
+            "layout": "8,0,4,4",
+            "title": "FocoPro",
             "image": "https://api.appacesso.com/images/value-1790943755465.png?r=2711",
             "action": "link:http://tv.focopro.me/nuv/msx"
-          },
-          {
-            "title": "LordPlay",
-            "titleFooter": "Abrir LordPlay",
-            "image": "https://lordplay.net/assets/logo.svg",
-            "action": "link:http://tv.lordplay.net/"
-          },
-          {
-            "title": "Ibos TV",
-            "titleFooter": "Abrir Ibos TV",
-            "image": "https://ibos.tv/favicon.ico",
-            "action": "link:https://ibos.tv/"
-          }
-        ]
-      }
-    },
-    {
-      "type": "separator"
-    },
-    {
-      "icon": "info-outline",
-      "label": "Sobre",
-      "data": {
-        "type": "pages",
-        "headline": "Sobre o Media Hub",
-        "template": {
-          "type": "separate",
-          "layout": "0,0,12,6",
-          "color": "msx-glass"
-        },
-        "items": [
-          {
-            "title": "Media Hub — Launcher Nativo",
-            "titleFooter": "Versão 1.0.0 para Media Station X",
-            "description": "Central de players para Media Station X.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech\n• FocoPro → focopro.my\n• LordPlay → lordplay.net\n• Ibos TV → ibos.tv\n\nEscolha seu player favorito e aproveite!"
           }
         ]
       }
