@@ -12,7 +12,7 @@
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
           "color": "msx-glass",
-          "action": "menu:https://funpro.my/msx/abrir.json"
+          "action": "content:https://funpro.my/msx/abrir.json"
         },
         "items": [
           {
