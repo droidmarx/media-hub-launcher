@@ -64,8 +64,9 @@
         "items": [
           {
             "title": "Media Hub — Launcher Nativo",
-            "titleFooter": "Versão 1.0.0 para Media Station X",
-            "description": "Central de players para Media Station X.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech\n• FocoPro → focopro.me\n• LordPlay → lordplay.net\n• Ibos TV → ibos.tv\n\nEscolha seu player favorito e aproveite!"
+            "titleFooter": "Abrir página web",
+            "description": "Launcher criada por GuiMarx®\n\nCentral de players para Media Station X.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech\n• FocoPro → focopro.me\n• LordPlay → lordplay.net\n• Ibos TV → ibos.tv\n\nEscolha seu player favorito e aproveite!",
+            "action": "link:https://tvbox-neon.vercel.app"
           }
         ]
       }
