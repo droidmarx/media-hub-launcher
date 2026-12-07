@@ -16,7 +16,7 @@
           "data": {
             "name": "FunPro Player",
             "version": "1.0.0",
-            "parameter": "menu:https://funpro.my/msx/abrir.json"
+            "parameter": "https://funpro.my/player/?msx=1"
           }
         },
         "items": [
@@ -42,7 +42,7 @@
           "data": {
             "name": "DDTS Player",
             "version": "1.0.0",
-            "parameter": "menu:https://ddts.tech/msx/home.json"
+            "parameter": "https://ddts.tech/player/msx=2"
           }
         },
         "items": [
