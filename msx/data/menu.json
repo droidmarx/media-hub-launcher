@@ -8,39 +8,30 @@
         "type": "pages",
         "headline": "Escolha seu Player",
         "template": {
-          "type": "default",
-          "layout": "0,0,2,3",
-          "color": "msx-glass",
-          "imageFiller": "cover"
+          "type": "image",
+          "layout": "0,0,4,3",
+          "offset": "0.3,0.3,0.3,0.3",
+          "color": "rgba(10, 25, 45, 0.65)",
+          "imageFiller": "contain"
         },
         "items": [
           {
-            "title": "FunPro Player",
-            "titleFooter": "Abrir FunPro",
             "image": "https://funpro.my/assets/logo-funplaypro.png",
             "action": "link:http://tv.funpro.live/msx/"
           },
           {
-            "title": "DDTS Player",
-            "titleFooter": "Abrir DDTS",
             "image": "https://ddts.tech/logo.png",
             "action": "link:https://ddts.tech/player/?msx=2"
           },
           {
-            "title": "FocoPro Player",
-            "titleFooter": "Abrir FocoPro",
             "image": "https://api.appacesso.com/images/value-1790943755465.png?r=2711",
             "action": "link:http://tv.focopro.me/nuv/msx"
           },
           {
-            "title": "LordPlay",
-            "titleFooter": "Abrir LordPlay",
             "image": "https://lordplay.net/assets/logo.svg",
             "action": "link:http://tv.lordplay.net/"
           },
           {
-            "title": "Ibos TV",
-            "titleFooter": "Abrir Ibos TV",
             "image": "https://play-lh.googleusercontent.com/Hkjwrxer6yq-LWci-8sxoP4GLawudqa5tfBWXg_5pDMwYHBjXsEF44j4MraWkvQyv9-K6SxHETv_JopGoEgUxw=s400",
             "action": "link:https://ibos.tv/"
           }
