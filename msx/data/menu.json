@@ -2,29 +2,70 @@
   "headline": "Media Hub",
   "menu": [
     {
-      "icon": "apps",
-      "label": "Abrir Media Hub",
-      "focus": true,
+      "icon": "msx-white-soft:play-circle",
+      "label": "DDTS Player",
       "data": {
         "type": "pages",
-        "headline": "Media Hub — Launcher",
+        "headline": "DDTS Player",
         "template": {
           "type": "separate",
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
           "color": "msx-glass",
-          "action": "link:https://tvbox-neon.vercel.app/"
+          "action": "link:https://ddts.tech"
         },
         "items": [
           {
-            "title": "Abrir Media Hub",
-            "titleFooter": "Seu launcher pessoal de players"
+            "title": "Abrir DDTS Player",
+            "titleFooter": "https://ddts.tech"
+          }
+        ]
+      }
+    },
+    {
+      "icon": "msx-white-soft:play-circle",
+      "label": "FunPro Player",
+      "data": {
+        "type": "pages",
+        "headline": "FunPro Player",
+        "template": {
+          "type": "separate",
+          "layout": "0,0,6,3",
+          "icon": "msx-white-soft:play-circle",
+          "color": "msx-glass",
+          "action": "link:https://funpro.my"
+        },
+        "items": [
+          {
+            "title": "Abrir FunPro Player",
+            "titleFooter": "https://funpro.my"
           }
         ]
       }
     },
     {
       "type": "separator"
+    },
+    {
+      "icon": "msx-white-soft:web",
+      "label": "Abrir Launcher Web",
+      "data": {
+        "type": "pages",
+        "headline": "Media Hub (Web)",
+        "template": {
+          "type": "separate",
+          "layout": "0,0,6,3",
+          "icon": "msx-white-soft:web",
+          "color": "msx-glass",
+          "action": "link:https://tvbox-neon.vercel.app/"
+        },
+        "items": [
+          {
+            "title": "Abrir versão web do launcher",
+            "titleFooter": "Requer mouse ou ponteiro"
+          }
+        ]
+      }
     },
     {
       "icon": "info-outline",
@@ -40,9 +81,8 @@
         "items": [
           {
             "title": "Media Hub — Launcher",
-            "titleFooter": "Sua central de players",
-            "description": "Launcher pessoal para organizar todos os seus portais favoritos em um só lugar.\n\nDesenvolvido para uso no Media Station X.",
-            "action": "link:https://tvbox-neon.vercel.app/"
+            "titleFooter": "Versão nativa para Media Station X",
+            "description": "Launcher nativo criado para funcionar perfeitamente com o controle remoto da TV.\n\nPlayers disponíveis:\n• DDTS Player\n• FunPro Player"
           }
         ]
       }
