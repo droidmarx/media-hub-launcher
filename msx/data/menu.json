@@ -54,7 +54,7 @@
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
           "color": "msx-glass",
-          "action": "content:http://focopro.my/msx/abrir.json"
+          "action": "link:http://tv.focopro.me/nuv/msx"
         },
         "items": [
           {
