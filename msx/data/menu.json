@@ -12,17 +12,12 @@
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
           "color": "msx-glass",
-          "action": "start",
-          "data": {
-            "name": "FunPro Player",
-            "version": "1.0.0",
-            "parameter": "content:https://funpro.my/player/?msx=1"
-          }
+          "action": "link:https://funpro.my/player/?msx=1"
         },
         "items": [
           {
             "title": "Abrir FunPro Player",
-            "titleFooter": "Carrega nativamente no MSX"
+            "titleFooter": "Carrega no MSX sem alterar o Hub"
           }
         ]
       }
@@ -38,17 +33,12 @@
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
           "color": "msx-glass",
-          "action": "start",
-          "data": {
-            "name": "DDTS Player",
-            "version": "1.0.0",
-            "parameter": "content:https://ddts.tech/player/msx=2"
-          }
+          "action": "link:https://ddts.tech/player/?msx=2"
         },
         "items": [
           {
             "title": "Abrir DDTS Player",
-            "titleFooter": "Carrega nativamente no MSX"
+            "titleFooter": "Carrega no MSX sem alterar o Hub"
           }
         ]
       }
@@ -71,7 +61,7 @@
           {
             "title": "Media Hub — Launcher Nativo",
             "titleFooter": "Versão para Media Station X",
-            "description": "Este menu troca o Start Parameter do MSX para o player escolhido.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech"
+            "description": "Abre o player escolhido mantendo o Media Hub como tela inicial do MSX.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech"
           }
         ]
       }
