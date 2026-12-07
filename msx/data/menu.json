@@ -12,7 +12,7 @@
           "layout": "0,0,6,3",
           "icon": "msx-white-soft:play-circle",
           "color": "msx-glass",
-          "action": "content:link:https://funpro.my"
+          "action": "link:https://funpro.my"
         },
         "items": [
           {
