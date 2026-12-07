@@ -5,7 +5,23 @@
       "icon": "apps",
       "label": "Abrir Media Hub",
       "focus": true,
-      "action": "link:https://tvbox-neon.vercel.app/"
+      "data": {
+        "type": "pages",
+        "headline": "Media Hub — Launcher",
+        "template": {
+          "type": "separate",
+          "layout": "0,0,6,3",
+          "icon": "msx-white-soft:play-circle",
+          "color": "msx-glass",
+          "action": "link:https://tvbox-neon.vercel.app/"
+        },
+        "items": [
+          {
+            "title": "Abrir Media Hub",
+            "titleFooter": "Seu launcher pessoal de players"
+          }
+        ]
+      }
     },
     {
       "type": "separator"
