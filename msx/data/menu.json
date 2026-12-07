@@ -1,4 +1,3 @@
-
 {
   "headline": "Media Hub",
   "menu": [
@@ -12,7 +11,7 @@
           "type": "default",
           "layout": "0,0,2,3",
           "color": "msx-glass",
-          "imageFiller": "contain"
+          "imageFiller": "cover"
         },
         "items": [
           {
@@ -42,7 +41,7 @@
           {
             "title": "Ibos TV",
             "titleFooter": "Abrir Ibos TV",
-            "image": "https://ibos.tv/favicon.ico",
+            "image": "https://play-lh.googleusercontent.com/Hkjwrxer6yq-LWci-8sxoP4GLawudqa5tfBWXg_5pDMwYHBjXsEF44j4MraWkvQyv9-K6SxHETv_JopGoEgUxw=s400",
             "action": "link:https://ibos.tv/"
           }
         ]
@@ -66,7 +65,7 @@
           {
             "title": "Media Hub — Launcher Nativo",
             "titleFooter": "Versão 1.0.0 para Media Station X",
-            "description": "Central de players para Media Station X.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech\n• FocoPro → focopro.my\n• LordPlay → lordplay.net\n• Ibos TV → ibos.tv\n\nEscolha seu player favorito e aproveite!"
+            "description": "Central de players para Media Station X.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech\n• FocoPro → focopro.me\n• LordPlay → lordplay.net\n• Ibos TV → ibos.tv\n\nEscolha seu player favorito e aproveite!"
           }
         ]
       }
