@@ -44,6 +44,51 @@
       }
     },
     {
+      "icon": "msx-white-soft:play-circle",
+      "label": "FocoPro Player",
+      "data": {
+        "type": "pages",
+        "headline": "FocoPro Player",
+        "template": {
+          "type": "separate",
+          "layout": "0,0,6,3",
+          "icon": "msx-white-soft:play-circle",
+          "color": "msx-glass",
+          "action": "link:http://focopro.my/msx/"
+        },
+        "items": [
+          {
+            "title": "Abrir FocoPro Player",
+            "titleFooter": "Carrega no MSX sem alterar o Hub"
+          }
+        ]
+      }
+    },
+    {
+      "type": "separator"
+    },
+    {
+      "icon": "msx-white-soft:add-circle",
+      "label": "Abrir Outro Player",
+      "data": {
+        "type": "pages",
+        "headline": "Abrir URL Personalizada",
+        "template": {
+          "type": "separate",
+          "layout": "0,0,6,3",
+          "icon": "msx-white-soft:keyboard",
+          "color": "msx-glass",
+          "action": "link:{INPUT:Digite a URL completa (ex: http://site.com/msx/)|http://}"
+        },
+        "items": [
+          {
+            "title": "Digitar endereço do Player",
+            "titleFooter": "Abre via link sem alterar o Start Parameter"
+          }
+        ]
+      }
+    },
+    {
       "type": "separator"
     },
     {
@@ -61,7 +106,7 @@
           {
             "title": "Media Hub — Launcher Nativo",
             "titleFooter": "Versão para Media Station X",
-            "description": "Abre o player escolhido mantendo o Media Hub como tela inicial do MSX.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech"
+            "description": "Abre o player escolhido mantendo o Media Hub como tela inicial do MSX.\n\n• FunPro → funpro.my\n• DDTS → ddts.tech\n• FocoPro → focopro.my"
           }
         ]
       }
