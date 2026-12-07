@@ -10,35 +10,35 @@
         "headline": "Escolha seu Player",
         "template": {
           "type": "image",
-          "layout": "0,0,4,1.8",
-          "offset": "0.9,0.55,0.9,0.55",
+          "layout": "0,0,2.8,1.5",
+          "offset": "0.25,0.2,0.25,0.2",
           "color": "msx-glass",
           "focusColor": "#00E5FF",
           "imageFiller": "contain"
         },
         "items": [
           {
-            "layout": "0,0,4,1.8",
+            "layout": "0.8,0.4,2.8,1.5",
             "image": "https://funpro.my/assets/logo-funplaypro.png",
             "action": "link:http://tv.funpro.live/msx/"
           },
           {
-            "layout": "4,0,4,1.8",
+            "layout": "4.6,0.4,2.8,1.5",
             "image": "https://ddts.tech/logo.png",
             "action": "link:https://ddts.tech/player/?msx=2"
           },
           {
-            "layout": "8,0,4,1.8",
+            "layout": "8.4,0.4,2.8,1.5",
             "image": "https://api.appacesso.com/images/value-1790943755465.png?r=2711",
             "action": "link:http://tv.focopro.me/nuv/msx"
           },
           {
-            "layout": "2,2.1,4,1.8",
+            "layout": "2.7,2.6,2.8,1.5",
             "image": "https://lordplay.net/assets/logo.svg",
             "action": "link:http://tv.lordplay.net/"
           },
           {
-            "layout": "6,2.1,4,1.8",
+            "layout": "6.5,2.6,2.8,1.5",
             "image": "https://play-lh.googleusercontent.com/Hkjwrxer6yq-LWci-8sxoP4GLawudqa5tfBWXg_5pDMwYHBjXsEF44j4MraWkvQyv9-K6SxHETv_JopGoEgUxw=s400",
             "action": "link:https://ibos.tv/"
           }
