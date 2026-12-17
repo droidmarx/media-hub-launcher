@@ -16,7 +16,7 @@ form{flex:1;display:flex;gap:10px;min-width:280px}
 input{flex:1;min-height:58px;border-radius:29px;border:2px solid var(--line);background:#121212;color:#fff;padding:0 24px;font-size:20px}
 button{min-height:58px;border-radius:29px;border:1px solid var(--line);background:var(--surface);color:#fff;padding:0 26px;font-size:18px;font-weight:700;cursor:pointer}
 button.primary{background:var(--red);border-color:var(--red)}
-:focus{outline:4px solid #fff;outline-offset:2px}
+:focus{outline:5px solid #ff0000;outline-offset:3px;box-shadow:0 0 0 8px rgba(255,0,0,.35)}
 .cats{display:flex;gap:10px;padding:14px 3vw;overflow-x:auto}
 .cats button{min-height:48px;font-size:17px;white-space:nowrap}
 .cats button.ativo{background:#fff;color:#000}
@@ -54,10 +54,10 @@ h2{padding:6px 3vw 0;font-size:26px;margin:8px 0}
 <section id="playerWrap">
   <iframe id="player" allowfullscreen allow="autoplay; encrypted-media; picture-in-picture; fullscreen"></iframe>
   <div class="fontes">
-    <button data-fonte="piped">▶ Sem propaganda (Piped)</button>
     <button data-fonte="invidious">▶ Sem propaganda (Invidious)</button>
+    <button data-fonte="piped">▶ Sem propaganda (Piped)</button>
     <button data-fonte="oficial">▶ YouTube oficial</button>
-    <button id="fechar">✕ Fechar vídeo</button>
+    <button id="fechar">⬅ Voltar aos vídeos</button>
   </div>
 </section>
 <h2 id="tituloSecao">🔥 Em alta no Brasil</h2>
@@ -87,28 +87,28 @@ function buscar(termo){
     .then(function(r){return r.json()})
     .then(function(d){
       if(!d.videos||!d.videos.length){status.textContent='Nenhum vídeo encontrado. Tente outra busca.';return;}
-      status.textContent='';
+      status.textContent='';var primeiro=true;
       d.videos.forEach(function(v){
         var b=document.createElement('button');b.className='card';
         b.innerHTML='<img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="">'+
           '<div class="t">'+esc(v.titulo)+'</div><div class="m">'+esc(v.canal)+
           (v.views?' • '+esc(v.views):'')+(v.dur?' • ⏱ '+esc(v.dur):'')+'</div>';
         b.onclick=function(){assistir(v.id);};
-        grid.appendChild(b);
+        grid.appendChild(b);if(primeiro){primeiro=false;setTimeout(function(){b.focus();},50);}
       });
     })
     .catch(function(){status.textContent='Não consegui carregar agora. Aperte Buscar de novo.';});
 }
 function fonteUrl(f,id){
-  if(f==='invidious')return 'https://inv.nadeko.net/embed/'+id+'?autoplay=1';
+  if(f==='invidious')return 'https://yt.chocolatemoo53.com/embed/'+id+'?autoplay=1';
   if(f==='oficial')return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
   return 'https://piped.video/embed/'+id+'?autoplay=1';
 }
 function assistir(id){
   atual=id;wrap.style.display='block';
-  player.src=fonteUrl('piped',id);
+  player.src=fonteUrl('invidious',id);
   wrap.scrollIntoView({behavior:'smooth'});
-  player.focus();
+  document.getElementById('fechar').focus();
 }
 document.querySelectorAll('[data-fonte]').forEach(function(b){
   b.onclick=function(){if(atual)player.src=fonteUrl(b.dataset.fonte,atual);};
@@ -144,6 +144,10 @@ document.getElementById('btnTeclado').onclick=function(){
 };
 // Setas do controle: navegação espacial simples entre focáveis
 document.addEventListener('keydown',function(e){
+  if((e.key==='Backspace'||e.key==='Escape'||e.keyCode===461||e.keyCode===10009)&&atual){
+    e.preventDefault();document.getElementById('fechar').click();return;}
+  if(e.key==='Enter'&&document.activeElement&&document.activeElement.classList.contains('card')){
+    e.preventDefault();document.activeElement.click();return;}
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.key)<0)return;
   var els=[].slice.call(document.querySelectorAll('button,input,iframe'))
     .filter(function(el){return el.offsetParent!==null;});
