@@ -123,7 +123,8 @@ label{display:block;font-size:12px;font-weight:750;color:#c6d3df;margin:14px 0 7
   const STORAGE_KEY = "mediaHubPlayers_v1";
   const defaults = [
     {id:"ddts",name:"DDTS Player",url:"https://ddts.tech"},
-    {id:"funpro",name:"FunPro Player",url:"https://funpro.my"}
+    {id:"funpro",name:"FunPro Player",url:"https://funpro.my"},
+    {id:"youtube",name:"YouTube sem propaganda",url:"https://tvbox-neon.vercel.app/youtube.html"}
   ];
   const grid=document.getElementById("playerGrid");
   const dialog=document.getElementById("editor");
@@ -133,6 +134,7 @@ label{display:block;font-size:12px;font-weight:750;color:#c6d3df;margin:14px 0 7
   const fileInput=document.getElementById("fileInput");
   const searchInput=document.getElementById("searchInput");
   let players=loadPlayers();
+  if(!players.some(p=>p.id==="youtube")){players.push({id:"youtube",name:"YouTube sem propaganda",url:"https://tvbox-neon.vercel.app/youtube.html"});save();}
   let editingId=null;
   let toastTimer=null;
 

@@ -33,14 +33,19 @@
             "action": "link:http://tv.funpro.live/msx/"
           },
           {
-            "layout": "3.0,2.9,2.2,1.3",
+            "layout": "1.1,2.9,2.2,1.3",
             "image": "https://play-lh.googleusercontent.com/Hkjwrxer6yq-LWci-8sxoP4GLawudqa5tfBWXg_5pDMwYHBjXsEF44j4MraWkvQyv9-K6SxHETv_JopGoEgUxw=s400",
             "action": "menu:request:interaction:init@http://ibos.tv/msx/abrir.html"
           },
           {
-            "layout": "6.8,2.9,2.2,1.3",
+            "layout": "4.9,2.9,2.2,1.3",
             "image": "https://lordplay.net/assets/logo.svg",
             "action": "link:http://tv.lordplay.net/"
+          },
+          {
+            "layout": "8.7,2.9,2.2,1.3",
+            "image": "https://www.youtube.com/s/desktop/yt_1200.png",
+            "action": "link:https://tvbox-neon.vercel.app/youtube.html"
           }
         ]
       }
@@ -64,7 +69,7 @@
           {
             "title": "Media Hub — Launcher Nativo",
             "titleFooter": "Abrir página web",
-            "description": "Launcher criada por GuiMarx®\n\nCentral de players para Media Station X.\n\n• DDTS → ddts.tech\n• FocoPro → focopro.me\n• FunPro → funpro.my\n• IBO Smarters → ibos.tv\n• LordPlay → lordplay.net\n\nEscolha seu player favorito e aproveite!",
+            "description": "Launcher criada por GuiMarx®\n\nCentral de players para Media Station X.\n\n• DDTS → ddts.tech\n• FocoPro → focopro.me\n• FunPro → funpro.my\n• IBO Smarters → ibos.tv\n• LordPlay → lordplay.net\n• YouTube sem propaganda → busca sem anúncios\n\nEscolha seu player favorito e aproveite!",
             "action": "link:https://tvbox-neon.vercel.app"
           }
         ]
