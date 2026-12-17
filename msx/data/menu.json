@@ -1,6 +1,8 @@
 {
   "headline": "Media Hub",
   "focusColor": "#00E5FF",
+  "cache": false,
+  "reuse": false,
   "menu": [
     {
       "icon": "msx-white-soft:play-circle",
