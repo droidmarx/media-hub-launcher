@@ -46,7 +46,7 @@
           },
           {
             "layout": "8.7,2.9,2.2,1.3",
-            "image": "https://www.youtube.com/s/desktop/yt_1200.png",
+            "image": "https://tvbox-neon.vercel.app/youtube-logo.svg",
             "action": "link:https://tvbox-neon.vercel.app/youtube.html"
           }
         ]
