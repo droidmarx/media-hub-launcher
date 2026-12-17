@@ -30,6 +30,9 @@ h2{padding:6px 3vw 0;font-size:26px;margin:8px 0}
 #status{padding:0 3vw;color:var(--muted);font-size:18px}
 #playerWrap{display:none;padding:10px 3vw}
 #player{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
+#playerWrap:fullscreen,#playerWrap:-webkit-full-screen,#playerWrap.tela-cheia{position:fixed;inset:0;z-index:9999;background:#000;padding:0}
+#playerWrap:fullscreen #player,#playerWrap:-webkit-full-screen #player,#playerWrap.tela-cheia #player{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
+#playerWrap:fullscreen .fontes,#playerWrap:-webkit-full-screen .fontes,#playerWrap.tela-cheia .fontes{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 3vw;background:linear-gradient(transparent,rgba(0,0,0,.85))}
 .fontes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .fontes button{min-height:50px;font-size:16px}
 .teclado{display:none;gap:8px;padding:10px 3vw;flex-wrap:wrap}
@@ -57,7 +60,7 @@ h2{padding:6px 3vw 0;font-size:26px;margin:8px 0}
     <button data-fonte="invidious">▶ Sem propaganda (Invidious)</button>
     <button data-fonte="piped">▶ Sem propaganda (Piped)</button>
     <button data-fonte="oficial">▶ YouTube oficial</button>
-    <button id="fechar">⬅ Voltar aos vídeos</button>
+    <button id="fechar">⬅ Voltar à busca</button>
   </div>
 </section>
 <h2 id="tituloSecao">🔥 Em alta no Brasil</h2>
@@ -81,21 +84,26 @@ CATS.forEach(function(c,i){
   cats.appendChild(b);
 });
 function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var primeiraCarga=true;
 function buscar(termo){
   status.textContent='Carregando vídeos...';grid.innerHTML='';
   fetch('/api/busca?q='+encodeURIComponent(termo||''))
     .then(function(r){return r.json()})
     .then(function(d){
       if(!d.videos||!d.videos.length){status.textContent='Nenhum vídeo encontrado. Tente outra busca.';return;}
-      status.textContent='';var primeiro=true;
+      status.textContent='';
       d.videos.forEach(function(v){
         var b=document.createElement('button');b.className='card';
         b.innerHTML='<img loading="lazy" src="https://i.ytimg.com/vi/'+v.id+'/hqdefault.jpg" alt="">'+
           '<div class="t">'+esc(v.titulo)+'</div><div class="m">'+esc(v.canal)+
           (v.views?' • '+esc(v.views):'')+(v.dur?' • ⏱ '+esc(v.dur):'')+'</div>';
         b.onclick=function(){assistir(v.id);};
-        grid.appendChild(b);if(primeiro){primeiro=false;setTimeout(function(){b.focus();},50);}
+        grid.appendChild(b);
       });
+      // Na TV nada vem focado: foca o primeiro vídeo, senão a primeira
+      // seta cai no campo de busca e abre o teclado da TV.
+      if(primeiraCarga){primeiraCarga=false;
+        var p=grid.querySelector('.card');if(p)p.focus();}
     })
     .catch(function(){status.textContent='Não consegui carregar agora. Aperte Buscar de novo.';});
 }
@@ -104,19 +112,52 @@ function fonteUrl(f,id){
   if(f==='oficial')return 'https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&rel=0';
   return 'https://piped.video/embed/'+id+'?autoplay=1';
 }
+function telaCheia(){
+  // Fullscreen automático ao executar. Algumas TVs recusam a API:
+  // nesse caso a classe .tela-cheia ocupa a tela inteira do mesmo jeito.
+  var req=wrap.requestFullscreen||wrap.webkitRequestFullscreen||
+          wrap.mozRequestFullScreen||wrap.msRequestFullscreen;
+  if(req){
+    try{
+      var p=req.call(wrap);
+      if(p&&p.catch)p.catch(function(){wrap.classList.add('tela-cheia');});
+    }catch(e){wrap.classList.add('tela-cheia');}
+  }else wrap.classList.add('tela-cheia');
+}
+function sairTelaCheia(){
+  wrap.classList.remove('tela-cheia');
+  var doc=document;
+  if(doc.fullscreenElement||doc.webkitFullscreenElement){
+    var sair=doc.exitFullscreen||doc.webkitExitFullscreen;
+    if(sair){try{var p=sair.call(doc);if(p&&p.catch)p.catch(function(){});}catch(e){}}
+  }
+}
 function assistir(id){
   atual=id;wrap.style.display='block';
   player.src=fonteUrl('invidious',id);
-  wrap.scrollIntoView({behavior:'smooth'});
-  document.getElementById('fechar').focus();
+  telaCheia();
+  // Não foca o iframe: com o foco dentro do player, as setas do controle
+  // não chegam mais à página e não dá para trocar de fonte nem voltar.
+  var f=document.getElementById('fechar');if(f)f.focus();
+}
+function fecharVideo(){
+  sairTelaCheia();
+  player.src='';wrap.style.display='none';atual=null;
+  // Voltar cai direto na busca, para pesquisar outro vídeo.
+  window.scrollTo(0,0);
+  q.focus();try{q.select();}catch(e){}
 }
 document.querySelectorAll('[data-fonte]').forEach(function(b){
   b.onclick=function(){if(atual)player.src=fonteUrl(b.dataset.fonte,atual);};
 });
-document.getElementById('fechar').onclick=function(){
-  player.src='';wrap.style.display='none';atual=null;
-  var p=grid.querySelector('.card');if(p)p.focus();
-};
+document.getElementById('fechar').onclick=fecharVideo;
+// Botão voltar do controle fecha o vídeo em vez de sair do portal
+// (461 = LG, 10009 = Samsung, Escape = navegador comum).
+document.addEventListener('keydown',function(e){
+  if(atual&&(e.key==='Escape'||e.keyCode===461||e.keyCode===10009)){
+    e.preventDefault();fecharVideo();
+  }
+});
 document.getElementById('busca').addEventListener('submit',function(e){
   e.preventDefault();
   var termo=q.value.trim();
@@ -144,15 +185,12 @@ document.getElementById('btnTeclado').onclick=function(){
 };
 // Setas do controle: navegação espacial simples entre focáveis
 document.addEventListener('keydown',function(e){
-  if((e.key==='Backspace'||e.key==='Escape'||e.keyCode===461||e.keyCode===10009)&&atual){
-    e.preventDefault();document.getElementById('fechar').click();return;}
-  if(e.key==='Enter'&&document.activeElement&&document.activeElement.classList.contains('card')){
-    e.preventDefault();document.activeElement.click();return;}
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.key)<0)return;
-  var els=[].slice.call(document.querySelectorAll('button,input,iframe'))
+  var els=[].slice.call(document.querySelectorAll('button,input'))
     .filter(function(el){return el.offsetParent!==null;});
   var cur=document.activeElement,i=els.indexOf(cur);
-  if(i<0){if(els[0])els[0].focus();e.preventDefault();return;}
+  if(i<0){var p=grid.querySelector('.card')||els[0];
+    if(p)p.focus();e.preventDefault();return;}
   var r=cur.getBoundingClientRect(),best=null,bestScore=1e18;
   els.forEach(function(el){
     if(el===cur)return;
