@@ -124,6 +124,9 @@ label{display:block;font-size:12px;font-weight:750;color:#c6d3df;margin:14px 0 7
   const defaults = [
     {id:"ddts",name:"DDTS Player",url:"https://ddts.tech"},
     {id:"funpro",name:"FunPro Player",url:"https://funpro.my"},
+    {id:"clima",name:"Clima",url:"https://tvbox-neon.vercel.app/clima.html"},
+    {id:"noticias",name:"Notícias",url:"https://tvbox-neon.vercel.app/noticias.html"},
+    {id:"radio",name:"Rádio",url:"https://tvbox-neon.vercel.app/radio.html"},
     {id:"youtube",name:"YouTube sem propaganda",url:"https://tvbox-neon.vercel.app/youtube.html"}
   ];
   const grid=document.getElementById("playerGrid");
@@ -134,7 +137,7 @@ label{display:block;font-size:12px;font-weight:750;color:#c6d3df;margin:14px 0 7
   const fileInput=document.getElementById("fileInput");
   const searchInput=document.getElementById("searchInput");
   let players=loadPlayers();
-  if(!players.some(p=>p.id==="youtube")){players.push({id:"youtube",name:"YouTube sem propaganda",url:"https://tvbox-neon.vercel.app/youtube.html"});save();}
+  defaults.forEach(d=>{if(!players.some(p=>p.id===d.id)){players.push(d);}});save();
   let editingId=null;
   let toastTimer=null;
 

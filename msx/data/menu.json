@@ -53,6 +53,39 @@
       }
     },
     {
+      "icon": "msx-white-soft:apps",
+      "label": "Extras",
+      "data": {
+        "type": "pages",
+        "headline": "Clima, Notícias e Rádio",
+        "template": {
+          "type": "image",
+          "layout": "0,0,2.2,1.3",
+          "offset": "0.15,0.12,0.15,0.12",
+          "color": "msx-glass",
+          "focusColor": "#00E5FF",
+          "imageFiller": "contain"
+        },
+        "items": [
+          {
+            "layout": "1.1,0.4,2.2,1.3",
+            "image": "https://tvbox-neon.vercel.app/clima-logo.svg",
+            "action": "link:https://tvbox-neon.vercel.app/clima.html"
+          },
+          {
+            "layout": "4.9,0.4,2.2,1.3",
+            "image": "https://tvbox-neon.vercel.app/noticias-logo.svg",
+            "action": "link:https://tvbox-neon.vercel.app/noticias.html"
+          },
+          {
+            "layout": "8.7,0.4,2.2,1.3",
+            "image": "https://tvbox-neon.vercel.app/radio-logo.svg",
+            "action": "link:https://tvbox-neon.vercel.app/radio.html"
+          }
+        ]
+      }
+    },
+    {
       "type": "separator"
     },
     {
@@ -71,7 +104,7 @@
           {
             "title": "Media Hub — Launcher Nativo",
             "titleFooter": "Abrir página web",
-            "description": "Launcher criada por GuiMarx®\n\nCentral de players para Media Station X.\n\n• DDTS → ddts.tech\n• FocoPro → focopro.me\n• FunPro → funpro.my\n• IBO Smarters → ibos.tv\n• LordPlay → lordplay.net\n• YouTube sem propaganda → busca sem anúncios\n\nEscolha seu player favorito e aproveite!",
+            "description": "Launcher criada por GuiMarx®\n\nCentral de players para Media Station X.\n\n• DDTS → ddts.tech\n• FocoPro → focopro.me\n• FunPro → funpro.my\n• IBO Smarters → ibos.tv\n• LordPlay → lordplay.net\n• YouTube sem propaganda → busca sem anúncios\n\n• Clima → previsão do tempo\n• Notícias → manchetes BBC Brasil\n• Rádio → rádios brasileiras ao vivo\n\nEscolha seu player favorito e aproveite!",
             "action": "link:https://tvbox-neon.vercel.app"
           }
         ]
