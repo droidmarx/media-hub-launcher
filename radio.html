@@ -1,15 +1,30 @@
 <!doctype html><html lang=pt-BR><head><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Rádio — Media Hub</title><style>*{box-sizing:border-box}body{margin:0;background:#080b12;color:#f4f7fb;font-family:Arial,system-ui,sans-serif;padding:4vh 4vw}h1{font-size:52px;margin:0 0 8px}.sub{color:#9aa9ba;font-size:22px;margin-bottom:28px}.row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}button,input{font-size:22px;border-radius:14px;border:2px solid #263447;background:#101722;color:#fff;padding:16px 22px}button:focus,input:focus{outline:4px solid #00e5ff;border-color:#00e5ff}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}.card{background:#101722;border:2px solid #263447;border-radius:18px;padding:24px;text-align:left;width:100%}.big{font-size:72px;font-weight:900}.muted{color:#9aa9ba}.err{color:#ff7185;font-size:22px}img{max-width:100%;border-radius:12px}</style></head><body>
 <h1>📻 Rádio</h1><div class=sub>Rádios brasileiras ao vivo • Radio Browser</div>
 <div class=row><input id=q placeholder='Buscar rádio...' size=28><button onclick=buscar()>Buscar</button><button onclick=topBR()>Mais ouvidas</button><button onclick=tag('sertanejo')>Sertanejo</button><button onclick=tag('gospel')>Gospel</button><button onclick=tag('news')>Notícias</button><button onclick=tag('rock')>Rock</button></div>
-<div id=now style='font-size:28px;margin-bottom:18px'></div><audio id=player controls style='width:100%;height:64px;margin-bottom:24px'></audio>
+<div id=now style='font-size:28px;margin-bottom:18px'></div><div class=row><button id=pausar onclick=pausar()>⏸ Pausar</button><button id=parar onclick=parar()>⏹ Parar</button></div><audio id=player controls style='width:100%;height:64px;margin-bottom:24px'></audio>
 <div id=out class=grid></div>
-<script>document.addEventListener('keydown',e=>{const f=[...document.querySelectorAll('button,input')].filter(x=>x.offsetParent);let i=f.indexOf(document.activeElement);if(e.key.startsWith('Arrow')){e.preventDefault();let d=(e.key=='ArrowRight'||e.key=='ArrowDown')?1:-1;f[(i+d+f.length)%f.length].focus()}if(e.key=='Enter'&&document.activeElement.tagName=='BUTTON')document.activeElement.click()});
+<script>document.addEventListener('keydown',e=>{
+ if(e.key=='Escape'||e.key=='BrowserBack'||e.keyCode==461||e.keyCode==10009){e.preventDefault();if(window.__voltarExtra&&window.__voltarExtra())return;if(history.length>1)history.back();return}
+ const f=[...document.querySelectorAll('button,input')].filter(x=>x.offsetParent&&!x.disabled);
+ if(e.key.startsWith('Arrow')){e.preventDefault();const cur=document.activeElement;if(!f.includes(cur)){f[0]&&f[0].focus();return}
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e18;
+  for(const el of f){if(el===cur)continue;const q=el.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;let ok=false,score=0;
+   if(e.key=='ArrowRight'&&dx>10){ok=true;score=dx+Math.abs(dy)*3}
+   if(e.key=='ArrowLeft'&&dx<-10){ok=true;score=-dx+Math.abs(dy)*3}
+   if(e.key=='ArrowDown'&&dy>10){ok=true;score=dy+Math.abs(dx)*3}
+   if(e.key=='ArrowUp'&&dy<-10){ok=true;score=-dy+Math.abs(dx)*3}
+   if(ok&&score<bs){bs=score;best=el}}
+  if(best){best.focus();best.scrollIntoView({block:'nearest'})}}
+ if(e.key=='Enter'&&document.activeElement.tagName=='BUTTON')document.activeElement.click()});
 const out=document.getElementById('out'),player=document.getElementById('player'),now=document.getElementById('now');
 async function api(path){out.innerHTML='<span class=muted style=font-size:24px>Carregando estações...</span>';try{let j=await(await fetch('https://de1.api.radio-browser.info/json/'+path,{headers:{'User-Agent':'MediaHub/1.0'}})).json();render(j)}catch(e){out.innerHTML='<span class=err>Não foi possível carregar as rádios.</span>'}}
 function render(list){let seen=new Set();list=list.filter(s=>s.url_resolved&&s.lastcheckok&&!seen.has(s.name.trim().toLowerCase())&&seen.add(s.name.trim().toLowerCase())).slice(0,24);
-out.innerHTML='';list.forEach(s=>{let b=document.createElement('button');b.className='card';b.innerHTML=(s.favicon?`<img src="${s.favicon}" style='height:70px;object-fit:contain' onerror=this.remove()>`:'')+`<div style='font-size:26px;margin-top:10px'>${s.name.trim()}</div><div class=muted style='font-size:20px'>${[s.state,s.tags].filter(Boolean).join(' • ').slice(0,70)}</div>`;b.onclick=()=>{player.src=s.url_resolved;player.play();now.textContent='▶ Tocando: '+s.name.trim()};out.appendChild(b)});if(list.length)out.querySelector('button').focus()}
+out.innerHTML='';list.forEach(s=>{let b=document.createElement('button');b.className='card';b.innerHTML=(s.favicon?`<img src="${s.favicon}" style='height:70px;object-fit:contain' onerror=this.remove()>`:'')+`<div style='font-size:26px;margin-top:10px'>${s.name.trim()}</div><div class=muted style='font-size:20px'>${[s.state,s.tags].filter(Boolean).join(' • ').slice(0,70)}</div>`;b.onclick=()=>{player.src=s.url_resolved;player.play();now.textContent='▶ Tocando: '+s.name.trim();document.getElementById('pausar').textContent='⏸ Pausar'};out.appendChild(b)});if(list.length)out.querySelector('button').focus()}
 function topBR(){api('stations/search?country=Brazil&order=clickcount&reverse=true&limit=60&hidebroken=true')}
 function buscar(){let q=document.getElementById('q').value.trim();if(q)api('stations/search?country=Brazil&name='+encodeURIComponent(q)+'&order=clickcount&reverse=true&limit=60&hidebroken=true')}
 function tag(t){api('stations/search?country=Brazil&tag='+t+'&order=clickcount&reverse=true&limit=60&hidebroken=true')}
+function pausar(){if(!player.src)return;if(player.paused){player.play();document.getElementById('pausar').textContent='⏸ Pausar'}else{player.pause();document.getElementById('pausar').textContent='▶ Continuar'}}
+function parar(){player.pause();player.removeAttribute('src');player.load();now.textContent='';document.getElementById('pausar').textContent='⏸ Pausar'}
+window.__voltarExtra=()=>{if(player.src&&!player.paused){parar();return true}return false};
 topBR();
 </script></body></html>

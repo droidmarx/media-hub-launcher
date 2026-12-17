@@ -2,7 +2,19 @@
 <h1>🌤️ Clima</h1><div class=sub>Previsão do tempo • dados Open-Meteo</div>
 <div class=row id=cidades></div><div class=row><input id=q placeholder='Buscar cidade...' size=28><button onclick=buscar()>Buscar</button></div>
 <div id=out class=muted style='font-size:24px'>Carregando...</div>
-<script>document.addEventListener('keydown',e=>{const f=[...document.querySelectorAll('button,input')].filter(x=>x.offsetParent);let i=f.indexOf(document.activeElement);if(e.key.startsWith('Arrow')){e.preventDefault();let d=(e.key=='ArrowRight'||e.key=='ArrowDown')?1:-1;f[(i+d+f.length)%f.length].focus()}if(e.key=='Enter'&&document.activeElement.tagName=='BUTTON')document.activeElement.click()});
+<script>document.addEventListener('keydown',e=>{
+ if(e.key=='Escape'||e.key=='BrowserBack'||e.keyCode==461||e.keyCode==10009){e.preventDefault();if(window.__voltarExtra&&window.__voltarExtra())return;if(history.length>1)history.back();return}
+ const f=[...document.querySelectorAll('button,input')].filter(x=>x.offsetParent&&!x.disabled);
+ if(e.key.startsWith('Arrow')){e.preventDefault();const cur=document.activeElement;if(!f.includes(cur)){f[0]&&f[0].focus();return}
+  const r=cur.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let best=null,bs=1e18;
+  for(const el of f){if(el===cur)continue;const q=el.getBoundingClientRect(),x=q.left+q.width/2,y=q.top+q.height/2,dx=x-cx,dy=y-cy;let ok=false,score=0;
+   if(e.key=='ArrowRight'&&dx>10){ok=true;score=dx+Math.abs(dy)*3}
+   if(e.key=='ArrowLeft'&&dx<-10){ok=true;score=-dx+Math.abs(dy)*3}
+   if(e.key=='ArrowDown'&&dy>10){ok=true;score=dy+Math.abs(dx)*3}
+   if(e.key=='ArrowUp'&&dy<-10){ok=true;score=-dy+Math.abs(dx)*3}
+   if(ok&&score<bs){bs=score;best=el}}
+  if(best){best.focus();best.scrollIntoView({block:'nearest'})}}
+ if(e.key=='Enter'&&document.activeElement.tagName=='BUTTON')document.activeElement.click()});
 const cidades=[['Salto',-23.20,-47.29],['Indaiatuba',-23.09,-47.22],['Itu',-23.26,-47.30],['Campinas',-22.91,-47.06],['São Paulo',-23.55,-46.63]];
 const cod={0:'☀️ Céu limpo',1:'🌤️ Predom. limpo',2:'⛅ Parcialmente nublado',3:'☁️ Nublado',45:'🌫️ Neblina',48:'🌫️ Neblina',51:'🌦️ Garoa fraca',53:'🌦️ Garoa',55:'🌦️ Garoa forte',61:'🌧️ Chuva fraca',63:'🌧️ Chuva',65:'🌧️ Chuva forte',80:'🌦️ Pancadas de chuva',81:'🌧️ Pancadas fortes',82:'⛈️ Pancadas violentas',95:'⛈️ Tempestade',96:'⛈️ Tempestade c/ granizo',99:'⛈️ Tempestade c/ granizo'};
 cidades.forEach(c=>{let b=document.createElement('button');b.textContent=c[0];b.onclick=()=>load(c[0],c[1],c[2]);document.getElementById('cidades').appendChild(b)});
