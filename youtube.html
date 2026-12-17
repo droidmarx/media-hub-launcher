@@ -32,7 +32,8 @@ h2{padding:6px 3vw 0;font-size:26px;margin:8px 0}
 #player{width:100%;aspect-ratio:16/9;border:0;border-radius:16px;background:#000}
 #playerWrap:fullscreen,#playerWrap:-webkit-full-screen,#playerWrap.tela-cheia{position:fixed;inset:0;z-index:9999;background:#000;padding:0}
 #playerWrap:fullscreen #player,#playerWrap:-webkit-full-screen #player,#playerWrap.tela-cheia #player{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0}
-#playerWrap:fullscreen .fontes,#playerWrap:-webkit-full-screen .fontes,#playerWrap.tela-cheia .fontes{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 3vw;background:linear-gradient(transparent,rgba(0,0,0,.85))}
+#playerWrap:fullscreen .fontes,#playerWrap:-webkit-full-screen .fontes,#playerWrap.tela-cheia .fontes{position:absolute;left:0;right:0;bottom:0;margin:0;padding:14px 3vw;background:linear-gradient(transparent,rgba(0,0,0,.85));transition:opacity .4s}
+#playerWrap .fontes.oculta{opacity:0;pointer-events:none}
 .fontes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 .fontes button{min-height:50px;font-size:16px}
 .teclado{display:none;gap:8px;padding:10px 3vw;flex-wrap:wrap}
@@ -132,15 +133,25 @@ function sairTelaCheia(){
     if(sair){try{var p=sair.call(doc);if(p&&p.catch)p.catch(function(){});}catch(e){}}
   }
 }
+var fontesEl=wrap.querySelector('.fontes'),timerFontes=null;
+function mostrarFontes(){
+  fontesEl.classList.remove('oculta');
+  clearTimeout(timerFontes);
+  // Em tela cheia os botões somem sozinhos para não cobrir o vídeo;
+  // qualquer tecla do controle traz de volta.
+  timerFontes=setTimeout(function(){if(atual)fontesEl.classList.add('oculta');},4000);
+}
 function assistir(id){
   atual=id;wrap.style.display='block';
   player.src=fonteUrl('invidious',id);
   telaCheia();
+  mostrarFontes();
   // Não foca o iframe: com o foco dentro do player, as setas do controle
   // não chegam mais à página e não dá para trocar de fonte nem voltar.
   var f=document.getElementById('fechar');if(f)f.focus();
 }
 function fecharVideo(){
+  clearTimeout(timerFontes);fontesEl.classList.remove('oculta');
   sairTelaCheia();
   player.src='';wrap.style.display='none';atual=null;
   // Voltar cai direto na busca, para pesquisar outro vídeo.
@@ -154,9 +165,26 @@ document.getElementById('fechar').onclick=fecharVideo;
 // Botão voltar do controle fecha o vídeo em vez de sair do portal
 // (461 = LG, 10009 = Samsung, Escape = navegador comum).
 document.addEventListener('keydown',function(e){
-  if(atual&&(e.key==='Escape'||e.keyCode===461||e.keyCode===10009)){
-    e.preventDefault();fecharVideo();
+  if(!atual)return;
+  if(e.key==='Escape'||e.keyCode===461||e.keyCode===10009){
+    e.preventDefault();fecharVideo();return;
   }
+  // Botões escondidos: a primeira tecla só mostra, sem acionar nada
+  // (senão o OK apertaria "Voltar" sem o usuário ver).
+  if(fontesEl.classList.contains('oculta')){
+    mostrarFontes();
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();}
+    return;
+  }
+  mostrarFontes();
+},true);
+// Em algumas TVs o voltar só sai da tela cheia e não chega como tecla:
+// se a tela cheia caiu com o vídeo aberto, volta direto para a busca.
+['fullscreenchange','webkitfullscreenchange'].forEach(function(ev){
+  document.addEventListener(ev,function(){
+    if(atual&&!document.fullscreenElement&&!document.webkitFullscreenElement
+       &&!wrap.classList.contains('tela-cheia'))fecharVideo();
+  });
 });
 document.getElementById('busca').addEventListener('submit',function(e){
   e.preventDefault();
@@ -186,7 +214,10 @@ document.getElementById('btnTeclado').onclick=function(){
 // Setas do controle: navegação espacial simples entre focáveis
 document.addEventListener('keydown',function(e){
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].indexOf(e.key)<0)return;
-  var els=[].slice.call(document.querySelectorAll('button,input'))
+  // Assistindo em tela cheia, as setas ficam só nos botões do player:
+  // sem isso o foco pula para busca/categorias/vídeos escondidos atrás.
+  var els=atual?[].slice.call(fontesEl.querySelectorAll('button'))
+    :[].slice.call(document.querySelectorAll('button,input'))
     .filter(function(el){return el.offsetParent!==null;});
   var cur=document.activeElement,i=els.indexOf(cur);
   if(i<0){var p=grid.querySelector('.card')||els[0];
