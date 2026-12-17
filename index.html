@@ -190,7 +190,7 @@ label{display:block;font-size:12px;font-weight:750;color:#c6d3df;margin:14px 0 7
   }
   function render(){
     const term=searchInput.value.trim().toLocaleLowerCase("pt-BR");
-    const visible=players.filter(p=>(p.name+" "+p.url).toLocaleLowerCase("pt-BR").includes(term));
+    const visible=players.slice().sort((a,b)=>a.name.localeCompare(b.name,"pt-BR",{sensitivity:"base"})).filter(p=>(p.name+" "+p.url).toLocaleLowerCase("pt-BR").includes(term));
     document.getElementById("playerCount").textContent=visible.length+" de "+players.length;
     grid.innerHTML="";
     if(!visible.length){

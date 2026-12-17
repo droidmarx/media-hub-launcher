@@ -1,8 +1,7 @@
-
 {
   "name": "Media Hub — Launcher",
-  "version": "1.0.0",
-  "parameter": "menu:https://droidmarx.github.io/media-hub-launcher/msx/data/menu.json",
+  "version": "1.0.1",
+  "parameter": "menu:https://tvbox-neon.vercel.app/msx/data/menu.json",
   "welcome": "none",
   "launcher": {
     "icon": "msx-white-soft:play-circle",
