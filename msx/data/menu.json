@@ -11,71 +11,44 @@
         "type": "pages",
         "headline": "Escolha seu Player",
         "important": true,
-        "pages": [
+        "template": {
+          "type": "image",
+          "layout": "0,0,2.2,1.3",
+          "offset": "0.15,0.12,0.15,0.12",
+          "color": "msx-glass",
+          "focusColor": "#00E5FF",
+          "imageFiller": "contain"
+        },
+        "items": [
           {
-            "headline": "Players",
-            "items": [
-              {
-                "type": "image",
-                "layout": "1.1,0.4,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "http://focopro.my/assets/icon-192.png",
-                "action": "content:http://focopro.my/msx/abrir.json"
-              },
-              {
-                "type": "image",
-                "layout": "4.9,0.4,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://funpro.my/assets/logo-funplaypro.png",
-                "action": "content:http://funpro.my/msx/abrir.json"
-              },
-              {
-                "type": "image",
-                "layout": "8.7,0.4,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://play-lh.googleusercontent.com/Hkjwrxer6yq-LWci-8sxoP4GLawudqa5tfBWXg_5pDMwYHBjXsEF44j4MraWkvQyv9-K6SxHETv_JopGoEgUxw=s400",
-                "action": "menu:request:interaction:init@http://ibos.tv/msx/abrir.html"
-              },
-              {
-                "type": "image",
-                "layout": "1.1,2.9,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://lordplay.net/assets/logo.svg",
-                "action": "content:https://samsung.lordplay.net/msx/inicio.json"
-              },
-              {
-                "type": "image",
-                "layout": "4.9,2.9,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://ddts.tech/msx/icon.png",
-                "action": "content:https://ddts.tech/msx/home.json"
-              },
-              {
-                "type": "image",
-                "layout": "8.7,2.9,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://tvbox-neon.vercel.app/youtube-logo.svg",
-                "action": "link:https://tvbox-neon.vercel.app/youtube.html"
-              }
-            ]
+            "layout": "1.1,0.4,2.2,1.3",
+            "image": "https://api.appacesso.com/images/value-1790943755465.png?r=2711",
+            "action": "content:http://focopro.my/msx/abrir.json"
+          },
+          {
+            "layout": "4.9,0.4,2.2,1.3",
+            "image": "https://funpro.my/assets/logo-funplaypro.png",
+            "action": "content:http://funpro.my/msx/abrir.json"
+          },
+          {
+            "layout": "8.7,0.4,2.2,1.3",
+            "image": "https://play-lh.googleusercontent.com/Hkjwrxer6yq-LWci-8sxoP4GLawudqa5tfBWXg_5pDMwYHBjXsEF44j4MraWkvQyv9-K6SxHETv_JopGoEgUxw=s400",
+            "action": "menu:request:interaction:init@http://ibos.tv/msx/abrir.html"
+          },
+          {
+            "layout": "1.1,2.9,2.2,1.3",
+            "image": "https://lordplay.net/assets/logo.svg",
+            "action": "content:https://samsung.lordplay.net/msx/inicio.json"
+          },
+          {
+            "layout": "4.9,2.9,2.2,1.3",
+            "image": "https://ddts.tech/logo.png",
+            "action": "content:https://ddts.tech/msx/home.json"
+          },
+          {
+            "layout": "8.7,2.9,2.2,1.3",
+            "image": "https://tvbox-neon.vercel.app/youtube-logo.svg",
+            "action": "link:https://tvbox-neon.vercel.app/youtube.html"
           }
         ]
       }
