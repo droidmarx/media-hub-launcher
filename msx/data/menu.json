@@ -13,7 +13,7 @@
         "important": true,
         "pages": [
           {
-            "headline": "Página 1 de 2 — seta para baixo para mais",
+            "headline": "Players",
             "items": [
               {
                 "type": "image",
@@ -22,8 +22,8 @@
                 "color": "msx-glass",
                 "focusColor": "#00E5FF",
                 "imageFiller": "contain",
-                "image": "https://ddts.tech/logo.png",
-                "action": "link:https://ddts.tech/player/?msx=2"
+                "image": "http://focopro.my/assets/icon-192.png",
+                "action": "content:http://focopro.my/msx/abrir.json"
               },
               {
                 "type": "image",
@@ -32,32 +32,12 @@
                 "color": "msx-glass",
                 "focusColor": "#00E5FF",
                 "imageFiller": "contain",
-                "image": "https://api.appacesso.com/images/value-1790943755465.png?r=2711",
-                "action": "link:http://tv.focopro.me/nuv/msx"
+                "image": "https://funpro.my/assets/logo-funplaypro.png",
+                "action": "content:http://funpro.my/msx/abrir.json"
               },
               {
                 "type": "image",
                 "layout": "8.7,0.4,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://funpro.my/assets/logo-funplaypro.png",
-                "action": "link:http://tv.funpro.live/msx/"
-              },
-              {
-                "type": "image",
-                "layout": "1.1,2.9,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://tvbox-neon.vercel.app/ibob-logo.svg",
-                "action": "content:https://ibob.app/msx/launch.json"
-              },
-              {
-                "type": "image",
-                "layout": "4.9,2.9,2.2,1.3",
                 "offset": "0.15,0.12,0.15,0.12",
                 "color": "msx-glass",
                 "focusColor": "#00E5FF",
@@ -67,58 +47,13 @@
               },
               {
                 "type": "image",
-                "layout": "8.7,2.9,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://lordplay.net/assets/logo.svg",
-                "action": "link:http://tv.lordplay.net/"
-              }
-            ]
-          },
-          {
-            "headline": "Página 2 de 2",
-            "items": [
-              {
-                "type": "image",
-                "layout": "1.1,0.4,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://tvbox-neon.vercel.app/ottplayer-logo.svg",
-                "action": "link:http://widget.ottplayer.tv/test/"
-              },
-              {
-                "type": "image",
-                "layout": "4.9,0.4,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://tvbox-neon.vercel.app/pluto-logo.svg",
-                "action": "link:https://pluto.tv/br/watch/live-tv"
-              },
-              {
-                "type": "image",
-                "layout": "8.7,0.4,2.2,1.3",
-                "offset": "0.15,0.12,0.15,0.12",
-                "color": "msx-glass",
-                "focusColor": "#00E5FF",
-                "imageFiller": "contain",
-                "image": "https://tvbox-neon.vercel.app/ssiptv-logo.svg",
-                "action": "link:http://app.ss-iptv.com/"
-              },
-              {
-                "type": "image",
                 "layout": "1.1,2.9,2.2,1.3",
                 "offset": "0.15,0.12,0.15,0.12",
                 "color": "msx-glass",
                 "focusColor": "#00E5FF",
                 "imageFiller": "contain",
-                "image": "https://tvbox-neon.vercel.app/youtube-logo.svg",
-                "action": "link:https://tvbox-neon.vercel.app/youtube.html"
+                "image": "https://lordplay.net/assets/logo.svg",
+                "action": "content:https://samsung.lordplay.net/msx/inicio.json"
               },
               {
                 "type": "image",
@@ -127,8 +62,18 @@
                 "color": "msx-glass",
                 "focusColor": "#00E5FF",
                 "imageFiller": "contain",
-                "image": "https://tvbox-neon.vercel.app/zyvora-logo.svg",
-                "action": "menu:request:interaction:init@https://zyvoratv.top/msx/plugin.html"
+                "image": "https://ddts.tech/msx/icon.png",
+                "action": "content:https://ddts.tech/msx/home.json"
+              },
+              {
+                "type": "image",
+                "layout": "8.7,2.9,2.2,1.3",
+                "offset": "0.15,0.12,0.15,0.12",
+                "color": "msx-glass",
+                "focusColor": "#00E5FF",
+                "imageFiller": "contain",
+                "image": "https://tvbox-neon.vercel.app/youtube-logo.svg",
+                "action": "link:https://tvbox-neon.vercel.app/youtube.html"
               }
             ]
           }
@@ -140,7 +85,7 @@
       "label": "Extras",
       "data": {
         "type": "pages",
-        "headline": "Clima, Notícias e Rádio",
+        "headline": "Rádio",
         "template": {
           "type": "image",
           "layout": "0,0,2.2,1.3",
@@ -151,17 +96,7 @@
         },
         "items": [
           {
-            "layout": "1.1,0.4,2.2,1.3",
-            "image": "https://tvbox-neon.vercel.app/clima-logo.svg",
-            "action": "link:https://tvbox-neon.vercel.app/clima.html"
-          },
-          {
             "layout": "4.9,0.4,2.2,1.3",
-            "image": "https://tvbox-neon.vercel.app/noticias-logo.svg",
-            "action": "link:https://tvbox-neon.vercel.app/noticias.html"
-          },
-          {
-            "layout": "8.7,0.4,2.2,1.3",
             "image": "https://tvbox-neon.vercel.app/radio-logo.svg",
             "action": "link:https://tvbox-neon.vercel.app/radio.html"
           }
@@ -187,7 +122,7 @@
           {
             "title": "Media Hub — Launcher Nativo",
             "titleFooter": "Abrir página web",
-            "description": "Launcher criada por GuiMarx®\n\nCentral de players para Media Station X.\n\n• DDTS\n• FocoPro\n• FunPro\n• IBOB Player\n• IBO Smarters\n• LordPlay\n• OTTPlayer\n• Pluto TV\n• SS IPTV\n• YouTube sem propaganda\n• ZYVORA\n\n• Clima → previsão do tempo\n• Notícias → manchetes BBC Brasil\n• Rádio → rádios brasileiras ao vivo\n\nEscolha seu player favorito e aproveite!",
+            "description": "Launcher criada por GuiMarx®\n\nCentral de players para Media Station X.\n\n• FocoXPlay\n• FunPlay\n• IBO Smarters\n• LordPlay\n• PlayNX\n• YouTube sem propaganda\n\n• Rádio → rádios brasileiras ao vivo\n\nEscolha seu player favorito e aproveite!",
             "action": "link:https://tvbox-neon.vercel.app"
           }
         ]

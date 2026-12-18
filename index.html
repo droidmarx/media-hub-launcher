@@ -120,19 +120,15 @@ label{display:block;font-size:12px;font-weight:750;color:#c6d3df;margin:14px 0 7
 <script>
 (function(){
   'use strict';
-  const STORAGE_KEY = "mediaHubPlayers_v1";
+  const STORAGE_KEY = "mediaHubPlayers_v2";
   const defaults = [
-    {id:"ddts",name:"DDTS Player",url:"https://ddts.tech"},
-    {id:"funpro",name:"FunPro Player",url:"https://funpro.my"},
-    {id:"clima",name:"Clima",url:"https://tvbox-neon.vercel.app/clima.html"},
-    {id:"noticias",name:"Notícias",url:"https://tvbox-neon.vercel.app/noticias.html"},
-    {id:"radio",name:"Rádio",url:"https://tvbox-neon.vercel.app/radio.html"},
+    {id:"focoxplay",name:"FocoXPlay",url:"https://focopro.my"},
+    {id:"funplay",name:"FunPlay",url:"https://funpro.my"},
+    {id:"ibo-smarters",name:"IBO Smarters",url:"https://ibos.tv"},
+    {id:"lordplay",name:"LordPlay",url:"https://lordplay.net"},
+    {id:"playnx",name:"PlayNX",url:"https://ddts.tech/player/?msx=2"},
     {id:"youtube",name:"YouTube sem propaganda",url:"https://tvbox-neon.vercel.app/youtube.html"},
-    {id:"ibob",name:"IBOB Player",url:"https://ibobplayer.com"},
-    {id:"ottplayer",name:"OTTPlayer",url:"http://widget.ottplayer.tv/test/"},
-    {id:"pluto",name:"Pluto TV",url:"https://pluto.tv/br/watch/live-tv"},
-    {id:"ssiptv",name:"SS IPTV",url:"http://app.ss-iptv.com/"},
-    {id:"zyvora",name:"ZYVORA",url:"https://zyvoratv.top"}
+    {id:"radio",name:"Rádio",url:"https://tvbox-neon.vercel.app/radio.html"}
   ];
   const grid=document.getElementById("playerGrid");
   const dialog=document.getElementById("editor");
